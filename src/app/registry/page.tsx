@@ -7,7 +7,6 @@ import { getPublicRegistry, formatPrice } from "@/lib/registry";
 import RegistryCatalog from "@/components/RegistryCatalog";
 import { type RegistryCardItem } from "@/components/RegistryCard";
 import RegistryFunds, { type FundCardItem } from "@/components/RegistryFunds";
-import CashGiftBanner from "@/components/CashGiftBanner";
 
 export const metadata: Metadata = {
   title: `Registry & Gifts — ${wedding.partnerA} & ${wedding.partnerB}`,
@@ -81,11 +80,17 @@ export default async function RegistryPage() {
           </p>
         </div>
 
-        {/* Heads-up that cash-gift ideas live further down */}
-        {funds.length > 0 && <CashGiftBanner />}
+        {/* Contribute cash toward — shown first, ahead of the gift catalog */}
+        <RegistryFunds funds={funds} />
 
         {/* Catalog */}
-        <div className="mt-14">
+        <div
+          className={
+            funds.length > 0 && items.length > 0
+              ? "mt-20 border-t border-v1-ink/10 pt-14"
+              : "mt-14"
+          }
+        >
           {loadError ? (
             <p className="text-center text-sm text-v1-denim/80">
               The registry is taking a moment to load — please check back shortly.
@@ -98,9 +103,6 @@ export default async function RegistryPage() {
             items.length > 0 && <RegistryCatalog items={items} />
           )}
         </div>
-
-        {/* Contribute cash toward */}
-        <RegistryFunds funds={funds} />
       </section>
 
       <footer className="border-t border-v1-ink/10 px-6 py-10 text-center">

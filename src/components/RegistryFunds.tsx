@@ -9,13 +9,13 @@ export type FundCardItem = {
 /**
  * "Contribute cash toward" cards. Unlike gifts, these have no price and no
  * claim flow — they're a sweet prompt for what a cash/check gift goes toward.
- * Rendered in their own section above the cash-gift (Venmo) block.
+ * Rendered at the top of the registry page, above the gift catalog.
  */
 export default function RegistryFunds({ funds }: { funds: FundCardItem[] }) {
   if (funds.length === 0) return null;
 
   return (
-    <div id="contribute-toward" className="mt-20 scroll-mt-8 border-t border-v1-ink/10 pt-14">
+    <div id="contribute-toward" className="mt-14 scroll-mt-8">
       <div className="text-center">
         <p className="text-[11px] uppercase tracking-widest2 text-v1-denim">
           Contribute toward
