@@ -27,11 +27,11 @@ export default function RegistryFunds({ funds }: { funds: FundCardItem[] }) {
         </p>
       </div>
 
-      <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
         {funds.map((fund) => (
           <div key={fund.id} className="relative flex flex-col border border-v1-ink/15 bg-white">
             {fund.mostWanted && (
-              <span className="absolute left-3 top-3 z-10 bg-v1-blush px-2.5 py-1 text-[10px] uppercase tracking-widest2 text-v1-ink">
+              <span className="absolute left-2 top-2 z-10 bg-v1-blush px-2 py-0.5 text-[10px] uppercase tracking-widest2 text-v1-ink">
                 ♥ Most wanted
               </span>
             )}
@@ -40,13 +40,13 @@ export default function RegistryFunds({ funds }: { funds: FundCardItem[] }) {
               <img
                 src={fund.imageUrl}
                 alt=""
-                className="aspect-[4/3] w-full bg-white object-contain p-4"
+                className="aspect-[3/2] w-full object-cover"
               />
             )}
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="font-display text-xl leading-snug text-v1-ink">{fund.title}</h3>
+            <div className="flex flex-1 flex-col px-4 py-3">
+              <h3 className="font-display text-base leading-snug text-v1-ink sm:text-lg">{fund.title}</h3>
               {fund.description && (
-                <p className="mt-3 text-sm leading-relaxed text-v1-denim/80">
+                <p className="mt-1.5 text-xs leading-relaxed text-v1-denim/80">
                   {fund.description}
                 </p>
               )}
