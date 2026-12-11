@@ -9,25 +9,15 @@ export type FundCardItem = {
 /**
  * "Contribute cash toward" cards. Unlike gifts, these have no price and no
  * claim flow — they're a sweet prompt for what a cash/check gift goes toward.
- * Rendered at the top of the registry page, above the gift catalog.
+ * Rendered at the top of the registry page, above the gift catalog, under the
+ * page's own intro (no heading of its own).
  */
 export default function RegistryFunds({ funds }: { funds: FundCardItem[] }) {
   if (funds.length === 0) return null;
 
   return (
-    <div id="contribute-toward" className="mt-14 scroll-mt-8">
-      <div className="text-center">
-        <p className="text-[11px] uppercase tracking-widest2 text-v1-denim">
-          Contribute toward
-        </p>
-        <div className="mx-auto mt-6 h-px w-14 bg-v1-blush" />
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-v1-denim/80">
-          If you&apos;d rather give cash or a check, here are a few things your gift
-          could go toward.
-        </p>
-      </div>
-
-      <div className="mx-auto mt-8 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
+    <div id="contribute-toward" className="mt-12 scroll-mt-8">
+      <div className="mx-auto grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
         {funds.map((fund) => (
           <div key={fund.id} className="relative flex flex-col border border-v1-ink/15 bg-white">
             {fund.mostWanted && (

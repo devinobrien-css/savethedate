@@ -74,9 +74,20 @@ export default async function RegistryPage() {
           <p className="text-[11px] uppercase tracking-widest2 text-v1-denim">Registry &amp; Gifts</p>
           <div className="mx-auto mt-6 h-px w-14 bg-v1-blush" />
           <p className="mx-auto mt-6 max-w-xl text-sm leading-relaxed text-v1-denim/80">
-            If you&apos;d like to give something more, we&apos;ve gathered a few things below.
-            Mark anything as yours and we&apos;ll send a quick email to confirm — that way no
-            two gifts overlap.
+            {funds.length > 0 ? (
+              <>
+                If you&apos;d like to give something more, cash or a check toward one of the
+                things below means the world to us. If you&apos;d rather give a gift, mark
+                anything as yours and we&apos;ll send a quick email to confirm — that way no
+                two gifts overlap.
+              </>
+            ) : (
+              <>
+                If you&apos;d like to give something more, we&apos;ve gathered a few things
+                below. Mark anything as yours and we&apos;ll send a quick email to confirm —
+                that way no two gifts overlap.
+              </>
+            )}
           </p>
         </div>
 
